@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ombor ERP</title>
+<meta name="description" content="Складской ERP для дистрибьюторов: заказы агентов, остатки, приход, возвраты, аналитика и уведомления в Telegram, с мобильным приложением." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'media',
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Outfit','system-ui','sans-serif'],
+          sans: ['Manrope','system-ui','sans-serif'],
+        },
+        colors: {
+          brand: { DEFAULT:'#059669', ink:'#047857', soft:'#d1fae5' },
+          ink: { DEFAULT:'#0e1512', 2:'#1b2420' },
+        },
+        maxWidth: { content: '1200px' },
+        borderRadius: { xl2: '1.25rem' },
+      },
+    },
+  };
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-feature-settings:"ss01";-webkit-font-smoothing:antialiased}
+  .tnum{font-variant-numeric:tabular-nums}
+  /* scroll-reveal: motivated by sequence/hierarchy; collapses under reduced-motion */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1!important;transform:none!important;transition:none}}
+  .ph{line-height:1}
+</style>
+</head>
+<body class="font-sans bg-white text-ink dark:bg-ink dark:text-zinc-100 antialiased">
+
+<!-- NAV (single line, <=72px) -->
+<header class="sticky top-0 z-40 backdrop-blur border-b border-zinc-200/70 dark:border-white/10 bg-white/80 dark:bg-ink/80">
+  <nav class="max-w-content mx-auto h-[68px] px-4 sm:px-6 flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-2 font-display font-extrabold text-lg tracking-tight">
+      <span class="grid place-items-center w-8 h-8 rounded-lg bg-brand text-white"><i class="ph-fill ph-package text-[18px]"></i></span>
+      Ombor<span class="text-brand">ERP</span>
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-300">
+      <a href="#features" class="hover:text-ink dark:hover:text-white transition-colors">Возможности</a>
+      <a href="#how" class="hover:text-ink dark:hover:text-white transition-colors">Как это работает</a>
+      <a href="#mobile" class="hover:text-ink dark:hover:text-white transition-colors">Мобайл</a>
+      <a href="#analytics" class="hover:text-ink dark:hover:text-white transition-colors">Аналитика</a>
+    </div>
+    <a href="#demo" class="shrink-0 inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition-transform active:scale-[.98] hover:bg-brand-ink">
+      Запросить демо
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO: asymmetric split -->
+<section class="relative overflow-hidden">
+  <div class="max-w-content mx-auto px-4 sm:px-6 pt-16 md:pt-24 pb-16 grid lg:grid-cols-[1.05fr_.95fr] gap-12 lg:gap-10 items-center min-h-[calc(100dvh-68px)]">
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-white/15 px-3 py-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+        <i class="ph ph-truck text-brand"></i> Для дистрибьюторов и оптовых складов
+      </span>
+      <h1 class="mt-5 font-display font-extrabold tracking-tight text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-balance">
+        Склад и продажи<br>в одной системе
+      </h1>
+      <p class="mt-5 text-lg text-zinc-600 dark:text-zinc-300 max-w-[52ch] leading-relaxed">
+        Заказы агентов, остатки, приход, возвраты, аналитика и уведомления в Telegram. С мобильным приложением для работы в полях.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#demo" class="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-transform active:scale-[.98] hover:bg-brand-ink">
+          Запросить демо <i class="ph ph-arrow-right"></i>
+        </a>
+        <a href="#features" class="inline-flex items-center gap-2 rounded-lg border border-zinc-300 dark:border-white/20 px-5 py-3 text-sm font-semibold text-ink dark:text-zinc-100 hover:border-brand hover:text-brand transition-colors">
+          Посмотреть возможности
+        </a>
+      </div>
+      <div class="mt-8 flex items-center gap-5 text-sm text-zinc-500 dark:text-zinc-400">
+        <span class="inline-flex items-center gap-1.5"><i class="ph-fill ph-check-circle text-brand"></i> 3 языка: RU / UZ / EN</span>
+        <span class="inline-flex items-center gap-1.5"><i class="ph-fill ph-check-circle text-brand"></i> iOS и Android</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="relative">
+        <div class="absolute -inset-4 rounded-[2rem] bg-brand/10 blur-2xl" aria-hidden="true"></div>
+        <!-- TODO: заменить на реальный скриншот веб-панели ERP (1600x1200) -->
+        <figure class="relative rounded-xl2 overflow-hidden border border-zinc-200 dark:border-white/10 shadow-2xl shadow-emerald-900/10">
+          <img src="https://picsum.photos/seed/ombor-warehouse-logistics/1200/900" alt="Склад дистрибьютора: стеллажи и подготовка заказов" class="w-full h-full object-cover aspect-[4/3]" loading="eager" />
+        </figure>
+        <div class="absolute -bottom-5 -left-3 sm:left-6 rounded-xl bg-white dark:bg-ink-2 border border-zinc-200 dark:border-white/10 shadow-xl px-4 py-3 flex items-center gap-3">
+          <span class="grid place-items-center w-9 h-9 rounded-lg bg-brand-soft text-brand-ink"><i class="ph-fill ph-paper-plane-tilt"></i></span>
+          <div class="leading-tight">
+            <div class="text-sm font-semibold">Новый заказ #1287</div>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400">отправлено менеджеру в Telegram</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS strip (under hero, logos only) -->
+<section class="border-y border-zinc-200/70 dark:border-white/10 bg-zinc-50 dark:bg-ink-2/40">
+  <div class="max-w-content mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center gap-6 sm:gap-10">
+    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 shrink-0">Работает с</p>
+    <div class="flex flex-wrap items-center gap-x-9 gap-y-4 opacity-80 dark:opacity-90">
+      <img src="https://cdn.simpleicons.org/telegram/64748b" alt="Telegram" class="h-7 dark:hidden" /><img src="https://cdn.simpleicons.org/telegram/94a3b8" alt="Telegram" class="h-7 hidden dark:block" />
+      <img src="https://cdn.simpleicons.org/postgresql/64748b" alt="PostgreSQL" class="h-7 dark:hidden" /><img src="https://cdn.simpleicons.org/postgresql/94a3b8" alt="PostgreSQL" class="h-7 hidden dark:block" />
+      <img src="https://cdn.simpleicons.org/microsoftexcel/64748b" alt="Microsoft Excel" class="h-7 dark:hidden" /><img src="https://cdn.simpleicons.org/microsoftexcel/94a3b8" alt="Microsoft Excel" class="h-7 hidden dark:block" />
+      <img src="https://cdn.simpleicons.org/apple/64748b" alt="iOS" class="h-7 dark:hidden" /><img src="https://cdn.simpleicons.org/apple/94a3b8" alt="iOS" class="h-7 hidden dark:block" />
+      <img src="https://cdn.simpleicons.org/android/64748b" alt="Android" class="h-7 dark:hidden" /><img src="https://cdn.simpleicons.org/android/94a3b8" alt="Android" class="h-7 hidden dark:block" />
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES: bento with rhythm (6 items -> 6 cells) -->
+<section id="features" class="max-w-content mx-auto px-4 sm:px-6 py-20 md:py-28">
+  <div class="max-w-2xl reveal">
+    <span class="text-xs font-semibold uppercase tracking-[0.14em] text-brand">Возможности</span>
+    <h2 class="mt-3 font-display font-extrabold tracking-tight text-3xl md:text-4xl leading-tight">Всё, что нужно дистрибуции, без зоопарка программ</h2>
+  </div>
+
+  <div class="mt-12 grid gap-4 md:grid-cols-6 md:auto-rows-[200px]">
+    <!-- wide photo tile -->
+    <article class="reveal md:col-span-4 md:row-span-1 group relative overflow-hidden rounded-xl2 border border-zinc-200 dark:border-white/10">
+      <img src="https://picsum.photos/seed/ombor-orders-boxes/1000/500" alt="Подготовка заказов на складе" class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-500" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+      <div class="relative h-full flex flex-col justify-end p-6 text-white">
+        <i class="ph-fill ph-shopping-cart-simple text-2xl text-emerald-300"></i>
+        <h3 class="mt-2 font-display font-bold text-xl">Заказы агентов</h3>
+        <p class="mt-1 text-sm text-zinc-200 max-w-md">Агент собирает заказ в приложении, менеджер отгружает и ведёт статусы. Накладные в Excel одним нажатием.</p>
+      </div>
+    </article>
+
+    <!-- accent tile -->
+    <article class="reveal md:col-span-2 rounded-xl2 bg-brand text-white p-6 flex flex-col justify-between">
+      <i class="ph-fill ph-paper-plane-tilt text-2xl"></i>
+      <div>
+        <h3 class="font-display font-bold text-xl">Telegram-уведомления</h3>
+        <p class="mt-1 text-sm text-emerald-50/90">Новый заказ, смена статуса и фотоотчёты приходят менеджерам и агентам прямо в Telegram.</p>
+      </div>
+    </article>
+
+    <!-- plain tile -->
+    <article class="reveal md:col-span-2 rounded-xl2 border border-zinc-200 dark:border-white/10 p-6 flex flex-col justify-between bg-white dark:bg-ink-2">
+      <i class="ph ph-stack text-2xl text-brand"></i>
+      <div>
+        <h3 class="font-display font-bold text-lg">Склад и инвентаризация</h3>
+        <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">Остатки в реальном времени, пересчёт с исключениями по SKU и черновиками.</p>
+      </div>
+    </article>
+
+    <!-- plain tile -->
+    <article class="reveal md:col-span-2 rounded-xl2 border border-zinc-200 dark:border-white/10 p-6 flex flex-col justify-between bg-white dark:bg-ink-2">
+      <i class="ph ph-truck text-2xl text-brand"></i>
+      <div>
+        <h3 class="font-display font-bold text-lg">Приход и возвраты</h3>
+        <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">Импорт прихода из Excel по категориям. Возвраты по заказу или по магазину и SKU.</p>
+      </div>
+    </article>
+
+    <!-- tinted tile -->
+    <article class="reveal md:col-span-2 rounded-xl2 border border-emerald-200/60 dark:border-emerald-400/20 bg-brand-soft/60 dark:bg-emerald-400/5 p-6 flex flex-col justify-between">
+      <i class="ph ph-chart-line-up text-2xl text-brand-ink"></i>
+      <div>
+        <h3 class="font-display font-bold text-lg">Аналитика и прогноз</h3>
+        <p class="mt-1 text-sm text-emerald-900/80 dark:text-emerald-100/80">KPI продавцов, маржа по товарам и клиентам, прогноз выручки.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- HOW IT WORKS: three steps (distinct layout family) -->
+<section id="how" class="bg-zinc-50 dark:bg-ink-2/40 border-y border-zinc-200/70 dark:border-white/10">
+  <div class="max-w-content mx-auto px-4 sm:px-6 py-20 md:py-28">
+    <h2 class="font-display font-extrabold tracking-tight text-3xl md:text-4xl max-w-xl reveal">От заявки агента до доставки</h2>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <div class="reveal">
+        <div class="flex items-center gap-3">
+          <span class="grid place-items-center w-11 h-11 rounded-xl bg-white dark:bg-ink border border-zinc-200 dark:border-white/10 text-brand"><i class="ph-fill ph-device-mobile text-xl"></i></span>
+          <span class="tnum font-display font-bold text-zinc-300 dark:text-zinc-600 text-3xl">01</span>
+        </div>
+        <h3 class="mt-4 font-display font-bold text-xl">Агент создаёт заказ</h3>
+        <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">В приложении выбирает магазин и товары. Менеджеры сразу видят заявку и получают уведомление.</p>
+      </div>
+      <div class="reveal">
+        <div class="flex items-center gap-3">
+          <span class="grid place-items-center w-11 h-11 rounded-xl bg-white dark:bg-ink border border-zinc-200 dark:border-white/10 text-brand"><i class="ph-fill ph-package text-xl"></i></span>
+          <span class="tnum font-display font-bold text-zinc-300 dark:text-zinc-600 text-3xl">02</span>
+        </div>
+        <h3 class="mt-4 font-display font-bold text-xl">Менеджер отгружает</h3>
+        <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">Проверяет остатки, списывает склад, печатает накладную в Excel и назначает, кто везёт.</p>
+      </div>
+      <div class="reveal">
+        <div class="flex items-center gap-3">
+          <span class="grid place-items-center w-11 h-11 rounded-xl bg-white dark:bg-ink border border-zinc-200 dark:border-white/10 text-brand"><i class="ph-fill ph-camera text-xl"></i></span>
+          <span class="tnum font-display font-bold text-zinc-300 dark:text-zinc-600 text-3xl">03</span>
+        </div>
+        <h3 class="mt-4 font-display font-bold text-xl">Доставка и фотоотчёт</h3>
+        <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">Фото до и после уходят в Telegram-тему. Долг магазина и возвраты фиксируются в системе.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOBILE: split image + text (distinct family) -->
+<section id="mobile" class="max-w-content mx-auto px-4 sm:px-6 py-20 md:py-28 grid lg:grid-cols-2 gap-12 items-center">
+  <div class="reveal order-2 lg:order-1">
+    <h2 class="font-display font-extrabold tracking-tight text-3xl md:text-4xl leading-tight">Приложение агента работает в полях</h2>
+    <p class="mt-4 text-zinc-600 dark:text-zinc-300 max-w-[54ch] leading-relaxed">Каталог с поиском, сборка заказа с коробками и штуками, дни визитов и долг рядом с магазином, отправка фотоотчётов. Адрес сервера настраивается внутри приложения.</p>
+    <ul class="mt-6 space-y-3 text-sm">
+      <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-brand mt-0.5"></i> Список магазинов по дням недели и сумма долга</li>
+      <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-brand mt-0.5"></i> Черновики заказов и быстрый поиск по SKU</li>
+      <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-brand mt-0.5"></i> Нативные сборки под iOS и Android</li>
+    </ul>
+  </div>
+  <div class="reveal order-1 lg:order-2">
+    <!-- TODO: заменить на реальный скриншот мобильного приложения в рамке телефона -->
+    <figure class="relative mx-auto w-full max-w-sm rounded-[2rem] overflow-hidden border border-zinc-200 dark:border-white/10 shadow-2xl">
+      <img src="https://picsum.photos/seed/ombor-agent-field-phone/800/1000" alt="Агент оформляет заказ в приложении на складе" class="w-full object-cover aspect-[4/5]" loading="lazy" />
+    </figure>
+  </div>
+</section>
+
+<!-- ANALYTICS: full-width highlight (distinct family) -->
+<section id="analytics" class="bg-ink text-white dark:bg-ink-2/60 border-y border-white/10">
+  <div class="max-w-content mx-auto px-4 sm:px-6 py-20 md:py-28 grid lg:grid-cols-[1fr_1.1fr] gap-12 items-center">
+    <div class="reveal">
+      <h2 class="font-display font-extrabold tracking-tight text-3xl md:text-4xl leading-tight">Видно, кто и сколько продаёт</h2>
+      <p class="mt-4 text-zinc-300 max-w-[52ch] leading-relaxed">Дашборд с KPI продавцов, прибылью по товарам и клиентам и линейным прогнозом выручки. Выгрузка в Excel и Power BI для глубокого разбора.</p>
+      <div class="mt-8 grid grid-cols-3 gap-6">
+        <div><div class="tnum font-display font-extrabold text-3xl text-emerald-400">8</div><div class="mt-1 text-xs text-zinc-400">метрик по каждому продавцу</div></div>
+        <div><div class="tnum font-display font-extrabold text-3xl text-emerald-400">5</div><div class="mt-1 text-xs text-zinc-400">разрезов аналитики</div></div>
+        <div><div class="tnum font-display font-extrabold text-3xl text-emerald-400">3</div><div class="mt-1 text-xs text-zinc-400">языка интерфейса</div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <!-- TODO: заменить на реальный скриншот дашборда аналитики -->
+      <figure class="rounded-xl2 overflow-hidden border border-white/10 shadow-2xl">
+        <img src="https://picsum.photos/seed/ombor-analytics-charts/1100/760" alt="Аналитика продаж: графики выручки и прибыли" class="w-full object-cover aspect-[16/11]" loading="lazy" />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CTA band -->
+<section id="demo" class="max-w-content mx-auto px-4 sm:px-6 py-20 md:py-28">
+  <div class="reveal rounded-xl2 border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-ink-2 px-6 sm:px-12 py-14 text-center">
+    <h2 class="font-display font-extrabold tracking-tight text-3xl md:text-4xl">Покажем систему на ваших процессах</h2>
+    <p class="mt-4 text-zinc-600 dark:text-zinc-300 max-w-[48ch] mx-auto">Напишите в Telegram, и мы развернём демо под вашу дистрибуцию за один день.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="https://t.me/kelv1n_bot" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white transition-transform active:scale-[.98] hover:bg-brand-ink">
+        <i class="ph-fill ph-paper-plane-tilt"></i> Запросить демо
+      </a>
+      <a href="#features" class="inline-flex items-center gap-2 rounded-lg border border-zinc-300 dark:border-white/20 px-6 py-3 text-sm font-semibold hover:border-brand hover:text-brand transition-colors">Ещё раз о возможностях</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-zinc-200/70 dark:border-white/10">
+  <div class="max-w-content mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500 dark:text-zinc-400">
+    <div class="flex items-center gap-2 font-display font-extrabold text-ink dark:text-zinc-100">
+      <span class="grid place-items-center w-7 h-7 rounded-lg bg-brand text-white"><i class="ph-fill ph-package text-[15px]"></i></span>
+      Ombor<span class="text-brand">ERP</span>
+    </div>
+    <p>Ташкент. Складской ERP для дистрибьюторов.</p>
+    <p class="tnum">© 2026 Ombor ERP</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll-reveal: IntersectionObserver (no scroll listeners). Communicates section sequence.
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in');}); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function(e){ io.observe(e); });
+  })();
+</script>
+</body>
+</html>
